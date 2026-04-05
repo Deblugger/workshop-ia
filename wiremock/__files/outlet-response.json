@@ -1,0 +1,6 @@
+{
+  "outletId": "{{request.pathSegments.[1]}}",
+  "name": "Workshop {{request.pathSegments.[1]}}",
+  "country": "DE",
+  "userBelongsToOutlet": true
+}

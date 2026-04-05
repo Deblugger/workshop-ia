@@ -1,0 +1,341 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.workshop.demo.integration.JobIntegrationTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-04-05T10:38:39.812Z" hostname="ES-GX4NM2XLLJ" time="0.344">
+  <properties/>
+  <testcase name="GET jobs by outlet returns correct results()" classname="com.workshop.demo.integration.JobIntegrationTest" time="0.297"/>
+  <testcase name="POST job creates and returns 201()" classname="com.workshop.demo.integration.JobIntegrationTest" time="0.018"/>
+  <testcase name="PATCH job updates status()" classname="com.workshop.demo.integration.JobIntegrationTest" time="0.028"/>
+  <system-out><![CDATA[12:38:26.533 [Test worker] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [com.workshop.demo.integration.JobIntegrationTest]: JobIntegrationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+12:38:26.641 [Test worker] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration com.workshop.demo.WorkshopApplication for test class com.workshop.demo.integration.JobIntegrationTest
+12:38:26.680 [Test worker] INFO org.testcontainers.images.PullPolicy -- Image pull policy will be performed by: DefaultPullPolicy()
+12:38:26.681 [Test worker] INFO org.testcontainers.utility.ImageNameSubstitutor -- Image name substitution will be performed by: DefaultImageNameSubstitutor (composite of 'ConfigurationFileImageNameSubstitutor' and 'PrefixingImageNameSubstitutor')
+12:38:26.684 [Test worker] INFO org.testcontainers.DockerClientFactory -- Testcontainers version: 1.20.4
+12:38:26.755 [Test worker] INFO org.testcontainers.dockerclient.DockerClientProviderStrategy -- Loaded org.testcontainers.dockerclient.UnixSocketClientProviderStrategy from ~/.testcontainers.properties, will try it first
+12:38:26.866 [Test worker] INFO org.testcontainers.dockerclient.DockerClientProviderStrategy -- Found Docker environment with local Unix socket (unix:///var/run/docker.sock)
+12:38:26.867 [Test worker] INFO org.testcontainers.DockerClientFactory -- Docker host IP address is localhost
+12:38:26.897 [Test worker] INFO org.testcontainers.DockerClientFactory -- Connected to docker: 
+  Server Version: 5.5.1
+  API Version: 1.41
+  Operating System: fedora
+  Total Memory: 3615 MB
+12:38:26.929 [Test worker] INFO tc.testcontainers/ryuk:0.11.0 -- Creating container for image: testcontainers/ryuk:0.11.0
+12:38:26.957 [Test worker] INFO tc.testcontainers/ryuk:0.11.0 -- Container testcontainers/ryuk:0.11.0 is starting: c92af256565f067a618e54dec2dd2e8410e524a31524a4d0fde1334623f5866b
+12:38:27.081 [Test worker] INFO tc.testcontainers/ryuk:0.11.0 -- Container testcontainers/ryuk:0.11.0 started in PT0.152252S
+12:38:27.083 [Test worker] INFO org.testcontainers.utility.RyukResourceReaper -- Ryuk started - will monitor and terminate Testcontainers containers on JVM exit
+12:38:27.083 [Test worker] INFO org.testcontainers.DockerClientFactory -- Checking the system...
+12:38:27.083 [Test worker] INFO org.testcontainers.DockerClientFactory -- ✔︎ Docker server version should be at least 1.6.0
+12:38:27.087 [Test worker] INFO tc.postgres:16-alpine -- Creating container for image: postgres:16-alpine
+12:38:27.095 [Test worker] INFO tc.postgres:16-alpine -- Container postgres:16-alpine is starting: 722d49ff66463f32a8b7989dfaec5f694a4739a366d6e72a982a1f0b6602a4fa
+12:38:27.990 [Test worker] INFO tc.postgres:16-alpine -- Container postgres:16-alpine started in PT0.903106S
+12:38:27.991 [Test worker] INFO tc.postgres:16-alpine -- Container is started (JDBC URL: jdbc:postgresql://localhost:36511/workshop_test?loggerLevel=OFF)
+12:38:28.001 [Test worker] INFO tc.rabbitmq:3.13-management-alpine -- Creating container for image: rabbitmq:3.13-management-alpine
+12:38:28.021 [Test worker] INFO tc.rabbitmq:3.13-management-alpine -- Container rabbitmq:3.13-management-alpine is starting: d6c9eacd9c5a36073d9cd57a6b715f8df1c77eababb1e1f8f05924fc204c02b4
+12:38:32.508 [Test worker] INFO tc.rabbitmq:3.13-management-alpine -- Container rabbitmq:3.13-management-alpine started in PT4.506702S
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.4.1)
+
+2026-04-05T12:38:37.900+02:00  INFO 90012 --- [    Test worker] c.w.demo.integration.JobIntegrationTest  : Starting JobIntegrationTest using Java 25 with PID 90012 (started by david.gonzalezsolana in /Users/david.gonzalezsolana/personal/debate-ia-demo)
+2026-04-05T12:38:37.900+02:00  INFO 90012 --- [    Test worker] c.w.demo.integration.JobIntegrationTest  : The following 1 profile is active: "test"
+2026-04-05T12:38:38.194+02:00  INFO 90012 --- [    Test worker] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-04-05T12:38:38.217+02:00  INFO 90012 --- [    Test worker] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 19 ms. Found 5 JPA repository interfaces.
+2026-04-05T12:38:38.431+02:00  INFO 90012 --- [    Test worker] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-04-05T12:38:38.489+02:00  INFO 90012 --- [    Test worker] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@6b4376e1
+2026-04-05T12:38:38.490+02:00  INFO 90012 --- [    Test worker] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-04-05T12:38:38.502+02:00  INFO 90012 --- [    Test worker] org.flywaydb.core.FlywayExecutor         : Database: jdbc:postgresql://localhost:36511/workshop_test?loggerLevel=OFF (PostgreSQL 16.13)
+2026-04-05T12:38:38.520+02:00  INFO 90012 --- [    Test worker] o.f.c.i.s.JdbcTableSchemaHistory         : Schema history table "public"."flyway_schema_history" does not exist yet
+2026-04-05T12:38:38.524+02:00  INFO 90012 --- [    Test worker] o.f.core.internal.command.DbValidate     : Successfully validated 5 migrations (execution time 00:00.009s)
+2026-04-05T12:38:38.532+02:00  INFO 90012 --- [    Test worker] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table "public"."flyway_schema_history" ...
+2026-04-05T12:38:38.554+02:00  INFO 90012 --- [    Test worker] o.f.core.internal.command.DbMigrate      : Current version of schema "public": << Empty Schema >>
+2026-04-05T12:38:38.558+02:00  INFO 90012 --- [    Test worker] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "1 - init"
+2026-04-05T12:38:38.571+02:00  INFO 90012 --- [    Test worker] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "2 - add job activity"
+2026-04-05T12:38:38.579+02:00  INFO 90012 --- [    Test worker] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "3 - add outlet country"
+2026-04-05T12:38:38.586+02:00  INFO 90012 --- [    Test worker] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "4 - outlet add internal pk"
+2026-04-05T12:38:38.601+02:00  INFO 90012 --- [    Test worker] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "5 - outlet add disabled"
+2026-04-05T12:38:38.606+02:00  INFO 90012 --- [    Test worker] o.f.core.internal.command.DbMigrate      : Successfully applied 5 migrations to schema "public", now at version v5 (execution time 00:00.023s)
+2026-04-05T12:38:38.644+02:00  INFO 90012 --- [    Test worker] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-04-05T12:38:38.664+02:00  INFO 90012 --- [    Test worker] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.6.4.Final
+2026-04-05T12:38:38.675+02:00  INFO 90012 --- [    Test worker] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2026-04-05T12:38:38.772+02:00  INFO 90012 --- [    Test worker] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-04-05T12:38:38.801+02:00  INFO 90012 --- [    Test worker] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [Connecting through datasource 'HikariDataSource (HikariPool-1)']
+	Database driver: undefined/unknown
+	Database version: 16.13
+	Autocommit mode: undefined/unknown
+	Isolation level: undefined/unknown
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-04-05T12:38:39.117+02:00  INFO 90012 --- [    Test worker] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-04-05T12:38:39.132+02:00  INFO 90012 --- [    Test worker] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-04-05T12:38:39.334+02:00  INFO 90012 --- [    Test worker] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name userDetailsServiceImpl
+2026-04-05T12:38:39.723+02:00  INFO 90012 --- [    Test worker] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-04-05T12:38:39.723+02:00  INFO 90012 --- [    Test worker] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-04-05T12:38:39.724+02:00  INFO 90012 --- [    Test worker] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-04-05T12:38:39.738+02:00  INFO 90012 --- [    Test worker] o.s.a.r.c.CachingConnectionFactory       : Attempting to connect to: [localhost:46641]
+2026-04-05T12:38:39.757+02:00  INFO 90012 --- [    Test worker] o.s.a.r.c.CachingConnectionFactory       : Created new connection: rabbitConnectionFactory#2e309b13:0/SimpleConnection@26156929 [delegate=amqp://guest@127.0.0.1:46641/, localPort=64201]
+2026-04-05T12:38:39.804+02:00  INFO 90012 --- [    Test worker] c.w.demo.integration.JobIntegrationTest  : Started JobIntegrationTest in 2.004 seconds (process running for 13.573)
+Hibernate: 
+    select
+        ve1_0.fin,
+        ve1_0.brand,
+        ve1_0.color,
+        ve1_0.license_plate,
+        ve1_0.mileage,
+        ve1_0.model,
+        ve1_0.year 
+    from
+        vehicle ve1_0 
+    where
+        ve1_0.fin=?
+Hibernate: 
+    select
+        aue1_0.user_id,
+        aue1_0.name,
+        aue1_0.outlet_id,
+        aue1_0.password,
+        aue1_0.role,
+        aue1_0.username 
+    from
+        app_user aue1_0 
+    where
+        aue1_0.username=?
+Hibernate: 
+    insert 
+    into
+        outlet
+        (country, disabled, name, outlet_id, id) 
+    values
+        (?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        vehicle
+        (brand, color, license_plate, mileage, model, year, fin) 
+    values
+        (?, ?, ?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        app_user
+        (name, outlet_id, password, role, username, user_id) 
+    values
+        (?, ?, ?, ?, ?, ?)
+Hibernate: 
+    select
+        aue1_0.user_id,
+        aue1_0.name,
+        aue1_0.outlet_id,
+        aue1_0.password,
+        aue1_0.role,
+        aue1_0.username 
+    from
+        app_user aue1_0 
+    where
+        aue1_0.username=?
+2026-04-05T12:38:40.065+02:00  INFO 90012 --- [    Test worker] com.workshop.demo.service.OutletClient   : Fetched outlet '9d22c273-badb-489d-b356-5c93c55c0553': name=Workshop 9d22c273-badb-489d-b356-5c93c55c0553, country=DE
+Hibernate: 
+    select
+        oe1_0.id,
+        oe1_0.country,
+        oe1_0.disabled,
+        oe1_0.name,
+        oe1_0.outlet_id 
+    from
+        outlet oe1_0 
+    where
+        oe1_0.outlet_id=?
+Hibernate: 
+    select
+        aue1_0.user_id,
+        aue1_0.name,
+        aue1_0.outlet_id,
+        aue1_0.password,
+        aue1_0.role,
+        aue1_0.username 
+    from
+        app_user aue1_0 
+    where
+        aue1_0.username=?
+Hibernate: 
+    insert 
+    into
+        job
+        (acceptance_date, last_modification, outlet_id, status, user_id, vehicle_fin, job_id) 
+    values
+        (?, ?, ?, ?, ?, ?, ?)
+Hibernate: 
+    select
+        je1_0.job_id,
+        je1_0.acceptance_date,
+        je1_0.last_modification,
+        je1_0.outlet_id,
+        je1_0.status,
+        je1_0.user_id,
+        je1_0.vehicle_fin 
+    from
+        job je1_0 
+    left join
+        outlet o1_0 
+            on o1_0.id=je1_0.outlet_id 
+    where
+        o1_0.outlet_id=?
+Hibernate: 
+    select
+        ve1_0.fin,
+        ve1_0.brand,
+        ve1_0.color,
+        ve1_0.license_plate,
+        ve1_0.mileage,
+        ve1_0.model,
+        ve1_0.year 
+    from
+        vehicle ve1_0 
+    where
+        ve1_0.fin=?
+Hibernate: 
+    select
+        aue1_0.user_id,
+        aue1_0.name,
+        aue1_0.outlet_id,
+        aue1_0.password,
+        aue1_0.role,
+        aue1_0.username 
+    from
+        app_user aue1_0 
+    where
+        aue1_0.username=?
+Hibernate: 
+    insert 
+    into
+        outlet
+        (country, disabled, name, outlet_id, id) 
+    values
+        (?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        vehicle
+        (brand, color, license_plate, mileage, model, year, fin) 
+    values
+        (?, ?, ?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        app_user
+        (name, outlet_id, password, role, username, user_id) 
+    values
+        (?, ?, ?, ?, ?, ?)
+Hibernate: 
+    select
+        aue1_0.user_id,
+        aue1_0.name,
+        aue1_0.outlet_id,
+        aue1_0.password,
+        aue1_0.role,
+        aue1_0.username 
+    from
+        app_user aue1_0 
+    where
+        aue1_0.username=?
+2026-04-05T12:38:40.123+02:00  INFO 90012 --- [    Test worker] com.workshop.demo.service.OutletClient   : Fetched outlet '8d1c8725-2bb4-4ba1-ab95-378079d33ab5': name=Workshop 8d1c8725-2bb4-4ba1-ab95-378079d33ab5, country=DE
+Hibernate: 
+    select
+        oe1_0.id,
+        oe1_0.country,
+        oe1_0.disabled,
+        oe1_0.name,
+        oe1_0.outlet_id 
+    from
+        outlet oe1_0 
+    where
+        oe1_0.outlet_id=?
+Hibernate: 
+    select
+        ve1_0.fin,
+        ve1_0.brand,
+        ve1_0.color,
+        ve1_0.license_plate,
+        ve1_0.mileage,
+        ve1_0.model,
+        ve1_0.year 
+    from
+        vehicle ve1_0 
+    where
+        ve1_0.fin=?
+Hibernate: 
+    select
+        aue1_0.user_id,
+        aue1_0.name,
+        aue1_0.outlet_id,
+        aue1_0.password,
+        aue1_0.role,
+        aue1_0.username 
+    from
+        app_user aue1_0 
+    where
+        aue1_0.username=?
+Hibernate: 
+    insert 
+    into
+        outlet
+        (country, disabled, name, outlet_id, id) 
+    values
+        (?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        vehicle
+        (brand, color, license_plate, mileage, model, year, fin) 
+    values
+        (?, ?, ?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        app_user
+        (name, outlet_id, password, role, username, user_id) 
+    values
+        (?, ?, ?, ?, ?, ?)
+Hibernate: 
+    select
+        aue1_0.user_id,
+        aue1_0.name,
+        aue1_0.outlet_id,
+        aue1_0.password,
+        aue1_0.role,
+        aue1_0.username 
+    from
+        app_user aue1_0 
+    where
+        aue1_0.username=?
+2026-04-05T12:38:40.144+02:00  INFO 90012 --- [    Test worker] com.workshop.demo.service.OutletClient   : Fetched outlet '68c60647-624f-45e7-bece-00ca83758810': name=Workshop 68c60647-624f-45e7-bece-00ca83758810, country=DE
+Hibernate: 
+    select
+        oe1_0.id,
+        oe1_0.country,
+        oe1_0.disabled,
+        oe1_0.name,
+        oe1_0.outlet_id 
+    from
+        outlet oe1_0 
+    where
+        oe1_0.outlet_id=?
+Hibernate: 
+    select
+        aue1_0.user_id,
+        aue1_0.name,
+        aue1_0.outlet_id,
+        aue1_0.password,
+        aue1_0.role,
+        aue1_0.username 
+    from
+        app_user aue1_0 
+    where
+        aue1_0.username=?
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

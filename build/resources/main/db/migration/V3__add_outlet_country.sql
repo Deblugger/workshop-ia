@@ -1,0 +1,1 @@
+ALTER TABLE outlet ADD COLUMN country VARCHAR(100);

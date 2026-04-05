@@ -1,0 +1,17 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(./gradlew build:*)",
+      "Bash(gradle *)",
+      "Bash(java:*)",
+      "Bash(./gradlew compileTestKotlin)",
+      "Bash(./gradlew test:*)",
+      "Bash(./gradlew clean:*)",
+      "Bash(xargs cat:*)",
+      "Bash(cat /Users/david.gonzalezsolana/personal/debate-ia-demo/src/main/resources/db/migration/*.sql)",
+      "Bash(mkdir -p /Users/david.gonzalezsolana/personal/debate-ia-demo/demo)",
+      "Bash(mv /Users/david.gonzalezsolana/personal/debate-ia-demo/demo-outlet-disable.sh /Users/david.gonzalezsolana/personal/debate-ia-demo/demo/outlet-events.sh)"
+    ]
+  },
+  "outputStyle": "Explanatory"
+}

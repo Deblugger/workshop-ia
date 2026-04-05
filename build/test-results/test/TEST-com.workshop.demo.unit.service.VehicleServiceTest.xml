@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.workshop.demo.unit.service.VehicleServiceTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-04-05T10:38:48.952Z" hostname="ES-GX4NM2XLLJ" time="0.006">
+  <properties/>
+  <testcase name="getAll returns mapped responses()" classname="com.workshop.demo.unit.service.VehicleServiceTest" time="0.001"/>
+  <testcase name="create throws when FIN already exists()" classname="com.workshop.demo.unit.service.VehicleServiceTest" time="0.001"/>
+  <testcase name="getByFin returns vehicle when found()" classname="com.workshop.demo.unit.service.VehicleServiceTest" time="0.0"/>
+  <testcase name="delete removes vehicle()" classname="com.workshop.demo.unit.service.VehicleServiceTest" time="0.001"/>
+  <testcase name="create throws when license plate already registered()" classname="com.workshop.demo.unit.service.VehicleServiceTest" time="0.001"/>
+  <testcase name="delete throws NotFoundException when vehicle does not exist()" classname="com.workshop.demo.unit.service.VehicleServiceTest" time="0.0"/>
+  <testcase name="create saves and returns vehicle()" classname="com.workshop.demo.unit.service.VehicleServiceTest" time="0.001"/>
+  <testcase name="getByFin throws NotFoundException when vehicle does not exist()" classname="com.workshop.demo.unit.service.VehicleServiceTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

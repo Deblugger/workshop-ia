@@ -1,0 +1,33 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/workshop_db
+    username: workshop_user
+    password: workshop_pass
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: false
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+  flyway:
+    enabled: true
+  rabbitmq:
+    host: localhost
+    port: 5672
+    username: workshop_user
+    password: workshop_pass
+
+app:
+  jwt:
+    # Base64-encoded secret (min 256 bits for HS256). CHANGE THIS IN PRODUCTION.
+    secret: c2VjcmV0V29ya3Nob3BUZXN0S2V5Rm9yRGV2T25seUNoYW5nZVRoaXNJblByb2R1Y3Rpb24=
+    expiration: 86400000  # 24 hours in ms
+  notification:
+    url: http://localhost:8090/notify
+  outlet-service:
+    url: http://localhost:8090
+
+server:
+  port: 8080

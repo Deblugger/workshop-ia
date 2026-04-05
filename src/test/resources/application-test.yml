@@ -1,0 +1,13 @@
+spring:
+  jpa:
+    show-sql: true
+    hibernate:
+      ddl-auto: validate
+  flyway:
+    enabled: true
+
+app:
+  jwt:
+    # Dedicated test secret — NEVER use in production
+    secret: dGVzdFNlY3JldEtleUZvclRlc3RpbmdPbmx5TXVzdEJlTG9uZ0Vub3VnaA==
+    expiration: 3600000

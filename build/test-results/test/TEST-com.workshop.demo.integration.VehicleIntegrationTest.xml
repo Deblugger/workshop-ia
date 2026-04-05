@@ -1,0 +1,266 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.workshop.demo.integration.VehicleIntegrationTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-04-05T10:38:40.161Z" hostname="ES-GX4NM2XLLJ" time="0.187">
+  <properties/>
+  <testcase name="GET vehicle returns 404 for unknown FIN()" classname="com.workshop.demo.integration.VehicleIntegrationTest" time="0.025"/>
+  <testcase name="GET vehicle returns 200 when found()" classname="com.workshop.demo.integration.VehicleIntegrationTest" time="0.118"/>
+  <testcase name="DELETE as TECHNICIAN returns 403()" classname="com.workshop.demo.integration.VehicleIntegrationTest" time="0.005"/>
+  <testcase name="POST vehicle creates and returns 201()" classname="com.workshop.demo.integration.VehicleIntegrationTest" time="0.01"/>
+  <testcase name="DELETE vehicle returns 204()" classname="com.workshop.demo.integration.VehicleIntegrationTest" time="0.014"/>
+  <testcase name="unauthenticated request returns 401()" classname="com.workshop.demo.integration.VehicleIntegrationTest" time="0.002"/>
+  <testcase name="PUT vehicle updates fields()" classname="com.workshop.demo.integration.VehicleIntegrationTest" time="0.012"/>
+  <system-out><![CDATA[2026-04-05T12:38:40.158+02:00  INFO 90012 --- [    Test worker] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.workshop.demo.integration.VehicleIntegrationTest]: VehicleIntegrationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-04-05T12:38:40.159+02:00  INFO 90012 --- [    Test worker] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.workshop.demo.WorkshopApplication for test class com.workshop.demo.integration.VehicleIntegrationTest
+Hibernate: 
+    select
+        aue1_0.user_id,
+        aue1_0.name,
+        aue1_0.outlet_id,
+        aue1_0.password,
+        aue1_0.role,
+        aue1_0.username 
+    from
+        app_user aue1_0 
+    where
+        aue1_0.username=?
+Hibernate: 
+    select
+        ve1_0.fin,
+        ve1_0.brand,
+        ve1_0.color,
+        ve1_0.license_plate,
+        ve1_0.mileage,
+        ve1_0.model,
+        ve1_0.year 
+    from
+        vehicle ve1_0 
+    where
+        ve1_0.fin=?
+Hibernate: 
+    select
+        aue1_0.user_id,
+        aue1_0.name,
+        aue1_0.outlet_id,
+        aue1_0.password,
+        aue1_0.role,
+        aue1_0.username 
+    from
+        app_user aue1_0 
+    where
+        aue1_0.username=?
+Hibernate: 
+    select
+        count(*) 
+    from
+        vehicle ve1_0 
+    where
+        ve1_0.fin=?
+Hibernate: 
+    select
+        ve1_0.fin 
+    from
+        vehicle ve1_0 
+    where
+        ve1_0.license_plate=? 
+    fetch
+        first ? rows only
+Hibernate: 
+    select
+        ve1_0.fin,
+        ve1_0.brand,
+        ve1_0.color,
+        ve1_0.license_plate,
+        ve1_0.mileage,
+        ve1_0.model,
+        ve1_0.year 
+    from
+        vehicle ve1_0 
+    where
+        ve1_0.fin=?
+Hibernate: 
+    select
+        aue1_0.user_id,
+        aue1_0.name,
+        aue1_0.outlet_id,
+        aue1_0.password,
+        aue1_0.role,
+        aue1_0.username 
+    from
+        app_user aue1_0 
+    where
+        aue1_0.username=?
+Hibernate: 
+    select
+        aue1_0.user_id,
+        aue1_0.name,
+        aue1_0.outlet_id,
+        aue1_0.password,
+        aue1_0.role,
+        aue1_0.username 
+    from
+        app_user aue1_0 
+    where
+        aue1_0.username=?
+Hibernate: 
+    select
+        aue1_0.user_id,
+        aue1_0.name,
+        aue1_0.outlet_id,
+        aue1_0.password,
+        aue1_0.role,
+        aue1_0.username 
+    from
+        app_user aue1_0 
+    where
+        aue1_0.username=?
+Hibernate: 
+    select
+        count(*) 
+    from
+        vehicle ve1_0 
+    where
+        ve1_0.fin=?
+Hibernate: 
+    select
+        ve1_0.fin 
+    from
+        vehicle ve1_0 
+    where
+        ve1_0.license_plate=? 
+    fetch
+        first ? rows only
+Hibernate: 
+    select
+        ve1_0.fin,
+        ve1_0.brand,
+        ve1_0.color,
+        ve1_0.license_plate,
+        ve1_0.mileage,
+        ve1_0.model,
+        ve1_0.year 
+    from
+        vehicle ve1_0 
+    where
+        ve1_0.fin=?
+Hibernate: 
+    select
+        aue1_0.user_id,
+        aue1_0.name,
+        aue1_0.outlet_id,
+        aue1_0.password,
+        aue1_0.role,
+        aue1_0.username 
+    from
+        app_user aue1_0 
+    where
+        aue1_0.username=?
+Hibernate: 
+    select
+        count(*) 
+    from
+        vehicle ve1_0 
+    where
+        ve1_0.fin=?
+Hibernate: 
+    select
+        ve1_0.fin 
+    from
+        vehicle ve1_0 
+    where
+        ve1_0.license_plate=? 
+    fetch
+        first ? rows only
+Hibernate: 
+    select
+        ve1_0.fin,
+        ve1_0.brand,
+        ve1_0.color,
+        ve1_0.license_plate,
+        ve1_0.mileage,
+        ve1_0.model,
+        ve1_0.year 
+    from
+        vehicle ve1_0 
+    where
+        ve1_0.fin=?
+Hibernate: 
+    select
+        aue1_0.user_id,
+        aue1_0.name,
+        aue1_0.outlet_id,
+        aue1_0.password,
+        aue1_0.role,
+        aue1_0.username 
+    from
+        app_user aue1_0 
+    where
+        aue1_0.username=?
+Hibernate: 
+    insert 
+    into
+        vehicle
+        (brand, color, license_plate, mileage, model, year, fin) 
+    values
+        (?, ?, ?, ?, ?, ?, ?)
+Hibernate: 
+    select
+        count(*) 
+    from
+        vehicle ve1_0 
+    where
+        ve1_0.fin=?
+Hibernate: 
+    select
+        aue1_0.user_id,
+        aue1_0.name,
+        aue1_0.outlet_id,
+        aue1_0.password,
+        aue1_0.role,
+        aue1_0.username 
+    from
+        app_user aue1_0 
+    where
+        aue1_0.username=?
+Hibernate: 
+    select
+        count(*) 
+    from
+        vehicle ve1_0 
+    where
+        ve1_0.fin=?
+Hibernate: 
+    select
+        ve1_0.fin 
+    from
+        vehicle ve1_0 
+    where
+        ve1_0.license_plate=? 
+    fetch
+        first ? rows only
+Hibernate: 
+    select
+        ve1_0.fin,
+        ve1_0.brand,
+        ve1_0.color,
+        ve1_0.license_plate,
+        ve1_0.mileage,
+        ve1_0.model,
+        ve1_0.year 
+    from
+        vehicle ve1_0 
+    where
+        ve1_0.fin=?
+Hibernate: 
+    select
+        aue1_0.user_id,
+        aue1_0.name,
+        aue1_0.outlet_id,
+        aue1_0.password,
+        aue1_0.role,
+        aue1_0.username 
+    from
+        app_user aue1_0 
+    where
+        aue1_0.username=?
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
