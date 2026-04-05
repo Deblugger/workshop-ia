@@ -61,5 +61,6 @@ class RabbitMQConfig {
         BindingBuilder.bind(outletDisableByCountryQueue).to(outletExchange).with(ROUTING_KEY_OUTLET_DISABLE_BY_COUNTRY)
 
     @Bean
-    fun jsonMessageConverter(): MessageConverter = Jackson2JsonMessageConverter()
+    fun jsonMessageConverter(): MessageConverter =
+        Jackson2JsonMessageConverter().apply { setAlwaysConvertToInferredType(true) }
 }

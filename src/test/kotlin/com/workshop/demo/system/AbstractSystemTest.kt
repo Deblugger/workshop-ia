@@ -44,6 +44,15 @@ abstract class AbstractSystemTest {
         RestAssured.basePath = "/api"
     }
 
+    protected fun waitUntil(timeoutMs: Long = 10_000, pollMs: Long = 200, condition: () -> Boolean) {
+        val deadline = System.currentTimeMillis() + timeoutMs
+        while (System.currentTimeMillis() < deadline) {
+            if (runCatching { condition() }.getOrDefault(false)) return
+            Thread.sleep(pollMs)
+        }
+        error("Condition not met within ${timeoutMs}ms")
+    }
+
     protected fun obtainAdminToken(): String = RestAssured.given()
         .contentType(ContentType.JSON)
         .body("""{"username":"admin","password":"admin123"}""")

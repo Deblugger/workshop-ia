@@ -168,6 +168,7 @@ A job links a vehicle to an outlet and optionally a technician. It tracks status
 PENDING → ACCEPTED → IN_PROGRESS → COMPLETED
                                  → CANCELLED
          (any status) → BLOCKED → (previous status, via unblock)
+         (any status) → CLOSED  (outlet disabled — terminal, cannot be changed)
 ```
 
 A notification is sent to the configured webhook (`app.notification.url`) when a job reaches `COMPLETED` or `CANCELLED`.
@@ -204,6 +205,10 @@ Outlets are created automatically when jobs are created. They can also be querie
 ```
 
 Outlets can be disabled via RabbitMQ events — see [Messaging](#messaging) below.
+
+When an outlet is disabled:
+- `POST /api/jobs` with that outlet returns `400 Bad Request`.
+- All existing jobs for that outlet are automatically moved to `CLOSED` status.
 
 ---
 

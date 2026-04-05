@@ -96,4 +96,22 @@ class JobIntegrationTest : AbstractIntegrationTest() {
             jsonPath("$.length()") { value(1) }
         }
     }
+
+    // ─── Disabled outlet tests ──────────────────────────────────────
+
+    @Test
+    @WithMockUser(username = "user", roles = ["ADMIN"])
+    fun `POST job returns 400 when outlet is disabled`() {
+        testOutlet.disabled = true
+        outletRepository.save(testOutlet)
+
+        mockMvc.post("/api/jobs") {
+            contentType = MediaType.APPLICATION_JSON
+            content = objectMapper.writeValueAsString(
+                JobRequest(outletId = externalOutletId, vehicleFin = vehicleFin)
+            )
+        }.andExpect {
+            status { isBadRequest() }
+        }
+    }
 }

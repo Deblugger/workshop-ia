@@ -311,4 +311,64 @@ class JobServiceTest {
             .isInstanceOf(IllegalArgumentException::class.java)
             .hasMessageContaining("not blocked")
     }
+
+    // ─── Disabled outlet tests ──────────────────────────────────────
+
+    @Test
+    fun `create throws IllegalArgumentException when outlet is disabled`() {
+        val disabledOutlet = OutletEntity(outletId = outletId, name = "Closed Workshop", disabled = true)
+        val currentUser = AppUserEntity(
+            userId = UUID.randomUUID(), name = "Tech", username = "tech1",
+            password = "pass", role = UserRole.TECHNICIAN, outlet = disabledOutlet
+        )
+        every { authenticatedUserProvider.currentUser() } returns currentUser
+        every { outletService.findOrCreateFromExternal(outletId, currentUser.userId) } returns disabledOutlet
+
+        assertThatThrownBy { jobService.create(JobRequest(outletId = outletId, vehicleFin = "VIN12345678901234")) }
+            .isInstanceOf(IllegalArgumentException::class.java)
+            .hasMessageContaining("disabled")
+    }
+
+    @Test
+    fun `closeJobsForOutlet sets all non-CLOSED jobs to CLOSED`() {
+        val job1 = JobEntity(jobId = UUID.randomUUID(), outlet = outlet, vehicle = vehicle,
+            acceptanceDate = LocalDateTime.now(), lastModification = LocalDateTime.now(),
+            status = JobStatus.PENDING)
+        val job2 = JobEntity(jobId = UUID.randomUUID(), outlet = outlet, vehicle = vehicle,
+            acceptanceDate = LocalDateTime.now(), lastModification = LocalDateTime.now(),
+            status = JobStatus.IN_PROGRESS)
+        every { jobRepository.findAllByOutletOutletId(outletId) } returns listOf(job1, job2)
+        every { jobRepository.saveAll(any<List<JobEntity>>()) } answers { firstArg() }
+
+        jobService.closeJobsForOutlet(outletId)
+
+        assertThat(job1.status).isEqualTo(JobStatus.CLOSED)
+        assertThat(job2.status).isEqualTo(JobStatus.CLOSED)
+        verify { jobRepository.saveAll(match<List<JobEntity>> { it.size == 2 }) }
+    }
+
+    @Test
+    fun `closeJobsForOutlet skips jobs that are already CLOSED`() {
+        val openJob = JobEntity(jobId = UUID.randomUUID(), outlet = outlet, vehicle = vehicle,
+            acceptanceDate = LocalDateTime.now(), lastModification = LocalDateTime.now(),
+            status = JobStatus.PENDING)
+        val alreadyClosed = JobEntity(jobId = UUID.randomUUID(), outlet = outlet, vehicle = vehicle,
+            acceptanceDate = LocalDateTime.now(), lastModification = LocalDateTime.now(),
+            status = JobStatus.CLOSED)
+        every { jobRepository.findAllByOutletOutletId(outletId) } returns listOf(openJob, alreadyClosed)
+        every { jobRepository.saveAll(any<List<JobEntity>>()) } answers { firstArg() }
+
+        jobService.closeJobsForOutlet(outletId)
+
+        verify { jobRepository.saveAll(match<List<JobEntity>> { it.size == 1 && it[0] == openJob }) }
+    }
+
+    @Test
+    fun `closeJobsForOutlet does nothing when outlet has no jobs`() {
+        every { jobRepository.findAllByOutletOutletId(outletId) } returns emptyList()
+
+        jobService.closeJobsForOutlet(outletId)
+
+        verify(exactly = 0) { jobRepository.saveAll(any<List<JobEntity>>()) }
+    }
 }

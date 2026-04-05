@@ -11,6 +11,7 @@ import com.workshop.demo.entity.UserRole
 import com.workshop.demo.exception.NotFoundException
 import com.workshop.demo.repository.JobRepository
 import com.workshop.demo.security.AuthenticatedUserProvider
+import org.slf4j.LoggerFactory
 import org.springframework.security.access.AccessDeniedException
 import org.springframework.stereotype.Service
 import org.springframework.transaction.annotation.Transactional
@@ -27,19 +28,28 @@ class JobService(
     private val jobActivityService: JobActivityService,
     private val authenticatedUserProvider: AuthenticatedUserProvider
 ) {
+    private val log = LoggerFactory.getLogger(javaClass)
+
+    @Transactional(readOnly = true)
     fun getAll(): List<JobResponse> = jobRepository.findAll().map { it.toResponse() }
 
+    @Transactional(readOnly = true)
     fun getById(id: UUID): JobResponse = findById(id).toResponse()
 
+    @Transactional(readOnly = true)
     fun getByOutlet(outletId: UUID): List<JobResponse> =
         jobRepository.findAllByOutletOutletId(outletId).map { it.toResponse() }
 
+    @Transactional(readOnly = true)
     fun getByVehicle(fin: String): List<JobResponse> =
         jobRepository.findAllByVehicleFin(fin).map { it.toResponse() }
 
     fun create(request: JobRequest): JobResponse {
         val currentUser = authenticatedUserProvider.currentUser()
         val outlet = outletService.findOrCreateFromExternal(request.outletId, currentUser.userId)
+        if (outlet.disabled) {
+            throw IllegalArgumentException("Outlet ${request.outletId} is disabled and cannot accept new jobs")
+        }
         val user = request.userId?.let { userService.findEntityById(it) }
         val vehicle = vehicleService.findEntityByFin(request.vehicleFin)
         return jobRepository.save(
@@ -52,6 +62,20 @@ class JobService(
                 status = request.status
             )
         ).toResponse()
+    }
+
+    @Transactional
+    fun closeJobsForOutlet(outletId: UUID) {
+        val jobs = jobRepository.findAllByOutletOutletId(outletId)
+            .filter { it.status != JobStatus.CLOSED }
+        if (jobs.isEmpty()) return
+        val now = LocalDateTime.now()
+        jobs.forEach {
+            it.status = JobStatus.CLOSED
+            it.lastModification = now
+        }
+        jobRepository.saveAll(jobs)
+        log.info("Closed {} job(s) for disabled outlet {}", jobs.size, outletId)
     }
 
     @Transactional

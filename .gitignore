@@ -1,0 +1,55 @@
+# Gradle
+build/
+.gradle/
+gradle-app.setting
+!gradle-wrapper.jar
+!gradle-wrapper.properties
+
+# Build artifacts
+*.jar
+*.war
+*.ear
+*.zip
+*.tar.gz
+
+# IDE
+.idea/
+*.iml
+*.iws
+*.ipr
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Test reports
+test-results/
+build/reports/
+build/test-results/
+
+# JVM runtime
+*.class
+*.log
+
+# Spring Boot
+application-local.properties
+application-local.yml
+
+# Environment
+.env
+.env.local
+
+# RabbitMQ & Docker
+.docker/
+docker-compose.override.yml
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Other
+*.tmp
+*.bak
+*.rej
+node_modules/

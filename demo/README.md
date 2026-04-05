@@ -53,7 +53,7 @@ The listener updates only that outlet.
    ```
    routing key: `outlet.disable`
 7. Polls `GET /api/outlets/{outletId}` every second until `disabled: true` (max 10 s).
-8. Prints the final outlet state.
+8. Prints the final outlet state — the job created in step 4 will have moved to `CLOSED` status.
 
 ---
 
@@ -78,7 +78,7 @@ The listener disables **all** outlets that match, in a single transaction.
    ```
    routing key: `outlet.disable.country`
 7. Polls each outlet every second until all three show `disabled: true`.
-8. Prints the final state for each outlet.
+8. Prints the final state for each outlet — all jobs across the three outlets will have moved to `CLOSED` status.
 
 ---
 
